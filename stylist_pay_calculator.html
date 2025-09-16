@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stylist Pay Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    label { display: block; margin-top: 10px; }
+    input { margin-bottom: 10px; padding: 5px; }
+    button { margin-top: 15px; padding: 10px; }
+    h2 { color: #444; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Stylist Pay Calculator</h2>
+
+  <label>Total Service Sales: $</label>
+  <input id="sales" type="number" step="0.01">
+
+  <label>Hourly Rate: $</label>
+  <input id="hourlyRate" type="number" step="0.01">
+
+  <label>Hours Worked: </label>
+  <input id="hoursWorked" type="number" step="0.1">
+
+  <label>Commission Rate (%): </label>
+  <input id="commissionRate" type="number" step="0.1">
+
+  <button onclick="calculatePay()">Calculate</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculatePay() {
+      let sales = parseFloat(document.getElementById("sales").value);
+      let hourlyRate = parseFloat(document.getElementById("hourlyRate").value);
+      let hours = parseFloat(document.getElementById("hoursWorked").value);
+      let commissionRate = parseFloat(document.getElementById("commissionRate").value) / 100;
+
+      let hourlyPay = hourlyRate * hours;
+      let commissionPay = sales * commissionRate;
+
+      let result = `Hourly Pay: $${hourlyPay.toFixed(2)} | Commission Pay: $${commissionPay.toFixed(2)}<br>`;
+      result += (hourlyPay > commissionPay) 
+        ? `Hourly is better this week!` 
+        : `Commission is better this week!`;
+
+      document.getElementById("result").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
